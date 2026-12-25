@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,152 +20,390 @@
 <meta name="twitter:card" content="summary">
 
 <style>
-/* ============ iModKit bio-link — dark, widget/launcher-inspired ============ */
+/* ==========================================================================
+   iModKit — 2026 redesign
+   Liquid-glass surfaces · bento hero · storefront shop (search, filters,
+   sort, trending rail, quick view, favourites) · command palette
+   ========================================================================== */
+
 :root{
+  color-scheme: dark;
   --bg:#050507;
-  --glass:rgba(255,255,255,.062);
-  --glass-brd:rgba(255,255,255,.11);
   --txt:#f5f5f7;
-  --sub:rgba(235,235,245,.62);
+  --sub:rgba(235,235,245,.64);
+  --faint:rgba(235,235,245,.40);
+  --glass:rgba(255,255,255,.058);
+  --glass-hi:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.11);
+  --chip:rgba(255,255,255,.085);
   --blue:#0A84FF;
+  --blue-hi:#7cc0ff;
   --green:#34C759;
-  --r-card:26px;
+  --pink:#ff375f;
+  --amber:#ffd60a;
+  --shadow:0 22px 54px rgba(0,0,0,.48);
+  --gb:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.07) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.26));
+  --spot:rgba(120,180,255,.20);
+  --r:28px;
+  --r-sm:18px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --maxw:1180px;
 }
+[data-theme="light"]{
+  color-scheme: light;
+  --bg:#eef0f6;
+  --txt:#101014;
+  --sub:rgba(60,60,67,.70);
+  --faint:rgba(60,60,67,.46);
+  --glass:rgba(255,255,255,.68);
+  --glass-hi:rgba(255,255,255,.92);
+  --line:rgba(10,10,30,.09);
+  --chip:rgba(10,10,30,.06);
+  --blue:#0071e3;
+  --blue-hi:#0a6fd6;
+  --shadow:0 22px 54px rgba(24,34,66,.14);
+  --gb:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 40%,rgba(255,255,255,.2) 62%,rgba(255,255,255,.8));
+  --spot:rgba(10,132,255,.14);
+}
+
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
   background:var(--bg);color:var(--txt);
   min-height:100dvh;overflow-x:hidden;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .5s var(--ease),color .5s var(--ease);
 }
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:12px}
 
-/* ---------- ambient launcher backdrop ---------- */
+/* ---------------- ambient backdrop ---------------- */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(95px);opacity:.42;will-change:transform}
-.blob.b1{width:46vmax;height:46vmax;left:-16vmax;top:-14vmax;background:radial-gradient(circle,#4f46e5 0%,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
-.blob.b2{width:40vmax;height:40vmax;right:-14vmax;top:22%;background:radial-gradient(circle,#0a84ff 0%,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
-.blob.b3{width:38vmax;height:38vmax;left:8%;bottom:-18vmax;background:radial-gradient(circle,#db2777 0%,transparent 65%);animation:drift3 29s ease-in-out infinite alternate}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.40;will-change:transform}
+.blob.b1{width:48vmax;height:48vmax;left:-18vmax;top:-16vmax;background:radial-gradient(circle,#4f46e5 0%,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.blob.b2{width:42vmax;height:42vmax;right:-15vmax;top:18%;background:radial-gradient(circle,#0a84ff 0%,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.blob.b3{width:40vmax;height:40vmax;left:10%;bottom:-20vmax;background:radial-gradient(circle,#db2777 0%,transparent 65%);animation:drift3 29s ease-in-out infinite alternate}
+[data-theme="light"] .blob{opacity:.30}
 @keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
 @keyframes drift2{to{transform:translate(-8vmax,-6vmax) scale(1.08)}}
 @keyframes drift3{to{transform:translate(-7vmax,-9vmax) scale(1.15)}}
-.grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.033) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(255,255,255,.033) 1px,transparent 1px);
+.bg-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.034) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.034) 1px,transparent 1px);
   background-size:46px 46px;
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
           mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
 }
+[data-theme="light"] .bg-grid{background-image:linear-gradient(rgba(10,20,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,20,60,.05) 1px,transparent 1px)}
 
-/* ---------- page ---------- */
-.page{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:clamp(28px,6vw,52px) 20px 40px}
+/* ---------------- liquid glass surface ---------------- */
+.glass{
+  position:relative;background:var(--glass);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--gb);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.75;
+}
 
-/* decorative floating widgets */
-.decor{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.wg{position:absolute;display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:22px;
-  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
-  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
-  box-shadow:0 18px 44px rgba(0,0,0,.42);font-size:12.5px;color:var(--sub);letter-spacing:-.01em;white-space:nowrap}
-.wg b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
-.wg.w1{top:6px;left:-8px;transform:rotate(-7deg)}
-.wg.w2{top:118px;right:-14px;transform:rotate(6deg)}
-.wg.w3{bottom:-26px;left:-18px;transform:rotate(-5deg)}
-@media(max-width:560px){.wg.w1{left:-26px}.wg.w2{right:-30px}.wg.w3{display:none}}
+/* ---------------- layout ---------------- */
+.wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,3vw,28px) 56px}
 
-/* ---------- profile ---------- */
-.hero{text-align:center;padding-top:26px;margin-bottom:34px;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* ---------------- nav ---------------- */
+.nav{position:sticky;top:12px;z-index:40;margin:12px auto 0;max-width:var(--maxw);padding:0 clamp(16px,3vw,28px)}
+.nav-in{display:flex;align-items:center;gap:12px;padding:9px 10px 9px 12px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:34px;height:34px;border-radius:32%;object-fit:cover;background:#15151a;flex:none}
+.brand b{font-size:15px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
+.brand span{font-size:12.5px;color:var(--faint);white-space:nowrap}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{font-size:13.5px;font-weight:550;color:var(--sub);text-decoration:none;padding:8px 13px;border-radius:999px;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--chip);color:var(--txt)}
+.nav-links a[aria-current="true"]{background:var(--chip);color:var(--txt)}
+.icon-btn{width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--chip);cursor:pointer;transition:background .2s,transform .2s var(--spring)}
+.icon-btn:hover{background:var(--glass-hi)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(180deg,#3b9bff,#0a7bf0);color:#fff;
+  box-shadow:0 8px 22px rgba(10,132,255,.38),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s var(--spring),box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(10,132,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px}
+.btn.ghost{background:var(--chip);color:var(--txt);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.progress{display:none}
+@supports (animation-timeline:scroll()){
+  .progress{display:block;position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--blue),#a855f7,var(--pink));transform-origin:0 50%;
+    animation:grow linear both;animation-timeline:scroll(root)}
+}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:720px){
+  .nav-links{display:none}
+  .brand span{display:none}
+  .nav-in{padding:8px 8px 8px 10px}
+}
 
-.avatar{position:relative;width:116px;height:116px;margin:0 auto 18px}
-.avatar-clip{width:100%;height:100%;border-radius:27%; /* JS upgrades to true squircle */
-  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 4.5px rgba(255,255,255,.055),0 22px 50px rgba(0,0,0,.55);
-  overflow:hidden;background:#15151a}
+/* ---------------- hero bento ---------------- */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin:26px 0 44px}
+.tile{padding:22px}
+.profile{grid-column:span 7;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:30px}
+.clock{grid-column:span 5}
+.weather{grid-column:span 2}
+.music{grid-column:span 3}
+.links-tile{grid-column:span 12;padding:14px}
+
+.p-top{display:flex;align-items:center;gap:20px}
+.avatar{position:relative;width:104px;height:104px;flex:none}
+.avatar-clip{width:100%;height:100%;border-radius:27%;overflow:hidden;background:#15151a;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 5px rgba(255,255,255,.05),0 22px 50px rgba(0,0,0,.5)}
 .avatar-clip img{display:block;width:100%;height:100%;object-fit:cover}
-.tick{position:absolute;right:-3px;bottom:-3px;width:29px;height:29px;border-radius:50%;
-  background:var(--green);border:3.5px solid var(--bg);
-  display:grid;place-items:center;box-shadow:0 4px 14px rgba(52,199,89,.45)}
-.tick::before{content:"";width:8px;height:5px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;
-  transform:rotate(-45deg) translate(0,-1px)}
-.tick::after{content:"";position:absolute;inset:-3.5px;border-radius:50%;border:2px solid var(--green);
-  opacity:0;animation:pulse 2.6s ease-out infinite}
+.tick{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:var(--green);
+  border:3.5px solid var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgba(52,199,89,.45)}
+.tick::before{content:"";width:8px;height:5px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;transform:rotate(-45deg) translate(0,-1px)}
+.tick::after{content:"";position:absolute;inset:-3.5px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.75);opacity:.85}70%,100%{transform:scale(1.55);opacity:0}}
 
-.hero h1{font-size:clamp(26px,6vw,31px);font-weight:700;letter-spacing:-.022em}
-.handle{margin-top:5px;font-size:15.5px;font-weight:500;color:var(--blue);letter-spacing:-.01em}
-.bio{margin:15px auto 0;max-width:44ch;font-size:15px;line-height:1.55;color:var(--sub);letter-spacing:-.011em}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,199,89,.6);animation:beat 2s infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(52,199,89,.55)}70%{box-shadow:0 0 0 8px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+.profile h1{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:10px}
+.handle{margin-top:6px;font-size:16px;font-weight:500;color:var(--blue);letter-spacing:-.01em}
+.bio{margin-top:12px;max-width:48ch;font-size:15.5px;line-height:1.55;color:var(--sub);letter-spacing:-.011em}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{flex:1 1 120px;padding:12px 14px;border-radius:var(--r-sm);background:var(--chip)}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--sub);letter-spacing:-.005em}
 
-/* ---------- link cards ---------- */
-.links{display:flex;flex-direction:column;gap:13px;margin-bottom:38px}
-.link-card{position:relative;display:flex;align-items:center;gap:14px;padding:15px 16px;
-  border-radius:var(--r-card);text-decoration:none;color:inherit;isolation:isolate;
-  background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
-  box-shadow:0 14px 36px rgba(0,0,0,.35);
-  transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s;
-  animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
-.link-card:nth-child(1){animation-delay:.10s}.link-card:nth-child(2){animation-delay:.17s}
-.link-card:nth-child(3){animation-delay:.24s}.link-card:nth-child(4){animation-delay:.31s}
-.link-card:nth-child(5){animation-delay:.38s}
-.link-card:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(0,0,0,.45);border-color:rgba(255,255,255,.2)}
-.link-card:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
-/* white/50% hover + white/20% tap highlight, respecting the card radius */
-.link-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;
-  opacity:0;transition:opacity .16s ease;pointer-events:none;z-index:2}
-.link-card:hover::after{opacity:.5}
-.link-card:active::after{opacity:.2}
+/* mini widgets */
+.wlabel{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+.clock-time{font-size:clamp(38px,5.4vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:16px;font-variant-numeric:tabular-nums}
+.clock-date{margin-top:8px;font-size:14.5px;color:var(--sub);letter-spacing:-.01em}
+.clock-bar{display:flex;gap:5px;margin-top:18px}
+.clock-bar i{flex:1;height:5px;border-radius:5px;background:var(--chip);overflow:hidden;position:relative}
+.clock-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),#a855f7);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:.9}
+.weather-temp{font-size:34px;font-weight:700;letter-spacing:-.04em;margin-top:12px;line-height:1}
+.weather-desc{margin-top:4px;font-size:13px;color:var(--sub)}
+.weather svg{width:34px;height:34px;margin-top:14px}
+.music-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.music-art{width:52px;height:52px;border-radius:14px;flex:none;background:linear-gradient(135deg,#a855f7,#0a84ff 55%,#34c759);box-shadow:0 10px 24px rgba(10,132,255,.35)}
+.music-name{font-size:15px;font-weight:650;letter-spacing:-.015em}
+.music-sub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px;margin-top:16px}
+.eq i{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--blue),#a855f7);animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}
+.eq i:nth-child(4){animation-delay:.09s}.eq i:nth-child(5){animation-delay:.27s}
+@keyframes eq{from{height:22%}to{height:100%}}
 
-.chip{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
-  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.chip svg{width:25px;height:25px;display:block}
-.chip.kofi {background:rgba(255,94,91,.16)}
-.chip.gum  {background:#FF90E8;border-color:rgba(0,0,0,.18)}
-.chip.x    {background:rgba(255,255,255,.09)}
-.chip.ig   {background:rgba(221,42,123,.14)}
-.chip.tg   {background:rgba(55,174,226,.16)}
-
+/* link tiles */
+.links-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.link-card{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:22px;text-decoration:none;
+  background:var(--chip);border:1px solid transparent;transition:transform .25s var(--spring),background .2s,border-color .2s}
+.link-card:hover{transform:translateY(-3px);background:var(--glass-hi);border-color:rgba(255,255,255,.14)}
+.link-card:active{transform:scale(.98)}
+.chip-i{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.chip-i svg{width:23px;height:23px;display:block}
+.chip-i.kofi{background:rgba(255,94,91,.16)}
+.chip-i.gum{background:#FF90E8;border-color:rgba(0,0,0,.18)}
+.chip-i.x{background:rgba(255,255,255,.09)}
+.chip-i.ig{background:rgba(221,42,123,.14)}
+.chip-i.tg{background:rgba(55,174,226,.16)}
 .lc-meta{min-width:0}
-.lc-name{font-size:16.5px;font-weight:650;letter-spacing:-.015em}
-.lc-sub{margin-top:2px;font-size:13.5px;color:var(--sub);letter-spacing:-.008em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lc-arrow{margin-left:auto;flex:none;color:rgba(235,235,245,.4);transition:transform .22s,color .22s}
-.link-card:hover .lc-arrow{transform:translate(2px,-2px);color:#fff}
-.lc-arrow svg{width:17px;height:17px;display:block}
+.lc-name{display:block;font-size:15px;font-weight:650;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-sub{display:block;margin-top:1px;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-arrow{margin-left:auto;flex:none;color:var(--faint);transition:transform .25s var(--spring),color .2s}
+.link-card:hover .lc-arrow{transform:translate(2px,-2px);color:var(--txt)}
+.lc-arrow svg{width:16px;height:16px;display:block}
 
-/* ---------- shop carousel ---------- */
-.shop-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;animation:rise .65s .45s both}
-.shop-head h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
-.shop-head a{font-size:13.5px;font-weight:550;color:var(--blue);text-decoration:none;letter-spacing:-.01em}
-.shop-head a:hover{text-decoration:underline}
+@media(max-width:1000px){
+  .profile{grid-column:span 12;grid-row:auto}
+  .clock{grid-column:span 6}.weather{grid-column:span 3}.music{grid-column:span 3}
+  .links-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+  .hero{gap:12px}
+  .profile{padding:24px 20px}
+  .p-top{flex-direction:column;text-align:center;gap:16px}
+  .profile h1,.handle,.bio{text-align:center}
+  .bio{margin-left:auto;margin-right:auto}
+  .clock{grid-column:span 12}
+  .weather,.music{grid-column:span 6}
+  .links-grid{grid-template-columns:1fr}
+  .tile{padding:18px}
+}
 
-.car{position:relative;overflow:hidden;padding:6px 20px 10px;margin:0 -20px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
-  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.car.dragging{cursor:grabbing}
-.car-track{display:flex;will-change:transform;width:max-content}
-.set{display:flex;gap:12px;padding-right:12px;flex:none}
+/* ---------------- shop ---------------- */
+.shop{scroll-margin-top:96px}
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.shop-head h2{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-top:10px}
+.shop-head p{margin-top:8px;font-size:15px;color:var(--sub);max-width:56ch;letter-spacing:-.01em}
+.shop-cta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
-.prod{flex:none;width:152px;text-decoration:none;color:inherit;border-radius:20px;padding:8px;
-  transition:background .2s,transform .2s}
-.prod:hover{background:rgba(255,255,255,.055)}
-.prod:active{background:rgba(255,255,255,.115);transform:scale(.97)}
-.prod:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
-.prod-thumb{width:136px;height:136px;border-radius:17px;overflow:hidden;background:#141419;
-  border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.prod-name{margin-top:8px;font-size:13px;font-weight:600;letter-spacing:-.012em;line-height:1.3;
-  height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pchips{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
-.pchip{font-size:10.5px;font-weight:600;letter-spacing:.01em;padding:3px 8px;border-radius:999px;
-  background:rgba(255,255,255,.085);color:var(--sub);font-variant-numeric:tabular-nums}
-.pchip.price{background:rgba(10,132,255,.16);color:#7cc0ff}
-.hint{text-align:center;font-size:11.5px;color:rgba(235,235,245,.34);margin-top:2px;letter-spacing:.02em}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search{position:relative;flex:1 1 260px;min-width:0}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint);pointer-events:none}
+.search input{width:100%;height:44px;padding:0 74px 0 40px;border-radius:999px;border:1px solid transparent;background:var(--chip);
+  font-size:15px;letter-spacing:-.01em;outline:none;transition:background .2s,border-color .2s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{background:var(--glass-hi);border-color:var(--blue)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;
+  padding:5px 7px;border-radius:7px;background:var(--glass);color:var(--faint);border:1px solid rgba(255,255,255,.1)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid transparent;background:var(--chip);cursor:pointer;
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--sub);white-space:nowrap;
+  transition:background .2s,color .2s,transform .2s var(--spring)}
+.chip:hover{color:var(--txt);background:var(--glass-hi)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--txt);color:var(--bg)}
+.sort{height:38px;padding:0 34px 0 14px;border-radius:999px;border:1px solid transparent;background:var(--chip);cursor:pointer;
+  font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--sub);appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 19px) 17px,calc(100% - 14px) 17px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.sort option{background:#1c1c22;color:#f5f5f7}
+[data-theme="light"] .sort option{background:#fff;color:#101014}
 
-footer{margin-top:44px;text-align:center;font-size:12.5px;color:rgba(235,235,245,.38);letter-spacing:-.005em;line-height:1.7}
-footer a{color:rgba(235,235,245,.55);text-decoration:none}
-footer a:hover{color:#fff}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
+.rail-head h3{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.rail-nav{display:flex;gap:8px}
+.rail{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:6px 4px 14px;margin:0 -4px;cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.rail .card{flex:none;width:clamp(210px,26vw,268px);scroll-snap-align:start}
+.rank{position:absolute;left:12px;top:12px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.02em;
+  padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+.card{position:relative;padding:10px;border-radius:26px;cursor:pointer;
+  transition:transform .35s var(--spring),box-shadow .3s}
+.card:hover{transform:translateY(-5px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),var(--spot),transparent 62%)}
+.card:hover::after{opacity:1}
+.card[hidden]{display:none}
+.card-media{position:relative;aspect-ratio:1/1;border-radius:19px;overflow:hidden;background:#141419;border:1px solid rgba(255,255,255,.08)}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .4s}
+.card-media.img-fail::after,.qv-media.img-fail::after{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;padding:18px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--sub);
+  background:linear-gradient(135deg,#1c1c26,#16233b)}
+.card:hover .card-media img{transform:scale(1.07)}
+.badge{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.02em;
+  padding:5px 9px;border-radius:999px;background:linear-gradient(180deg,#ffd60a,#ff9f0a);color:#2a1a00;
+  box-shadow:0 6px 16px rgba(255,159,10,.35)}
+.fav{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;
+  display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .25s var(--spring),background .2s}
+.fav:hover{background:rgba(0,0,0,.6)}
+.fav:active{transform:scale(.86)}
+.fav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.fav.on{background:var(--pink)}
+.fav.on svg{fill:#fff;stroke:#fff}
+.fav.pop{animation:pop .45s var(--spring)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.card-actions{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;gap:8px;
+  opacity:0;transform:translateY(8px);transition:opacity .25s,transform .3s var(--spring)}
+.card:hover .card-actions,.card:focus-within .card-actions{opacity:1;transform:none}
+.act{flex:1;height:34px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:650;letter-spacing:-.01em;text-decoration:none;
+  background:rgba(20,20,26,.72);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:background .2s,transform .2s var(--spring)}
+.act:hover{background:rgba(40,40,48,.85)}
+.act.primary{background:linear-gradient(180deg,#3b9bff,#0a7bf0);box-shadow:0 6px 16px rgba(10,132,255,.4)}
+.act svg{width:13px;height:13px}
+@media(hover:none){
+  .card-actions{opacity:1;transform:none}
+  .card-actions .act:first-child{display:none}
+}
+.card-body{padding:12px 6px 6px}
+.card-name{font-size:15px;font-weight:650;letter-spacing:-.018em;line-height:1.25;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.meta{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.price{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--blue-hi);font-variant-numeric:tabular-nums}
+.sold{font-size:12px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.tag{font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);
+  padding:3px 7px;border-radius:999px;background:var(--chip)}
+
+.empty{text-align:center;padding:46px 20px;color:var(--sub);font-size:15px}
+.empty b{display:block;font-size:18px;color:var(--txt);margin-bottom:6px;letter-spacing:-.02em}
+
+.count-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px;font-size:13px;color:var(--sub)}
+.count-line b{color:var(--txt);font-weight:650}
+
+/* ---------------- quick view ---------------- */
+dialog{border:0;padding:0;background:transparent;max-width:760px;width:calc(100% - 28px);color:var(--txt)}
+dialog::backdrop{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.qv{display:grid;grid-template-columns:1.05fr 1fr;gap:0;overflow:hidden;border-radius:30px;animation:qvIn .4s var(--spring)}
+@keyframes qvIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.qv-media{position:relative;background:#141419;min-height:260px}
+.qv-media img{width:100%;height:100%;object-fit:cover;display:block}
+.qv-body{padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px}
+.qv-body h3{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.qv-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qv-price{font-size:18px;font-weight:700;color:var(--blue-hi)}
+.qv-desc{font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qv-list{display:grid;gap:8px;margin-top:2px}
+.qv-list div{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--sub)}
+.qv-list svg{width:16px;height:16px;color:var(--green);flex:none}
+.qv-foot{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.qv-foot .btn{flex:1 1 150px;justify-content:center;height:44px}
+.qv-close{position:absolute;right:14px;top:14px;z-index:3}
+@media(max-width:680px){
+  .qv{grid-template-columns:1fr}
+  .qv-media{aspect-ratio:1/1;min-height:0;max-height:46vh}
+}
+
+/* ---------------- command palette ---------------- */
+.cmdk{position:fixed;inset:0;z-index:60;display:grid;place-items:start center;padding:12vh 16px 16px;
+  background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .2s ease}
+.cmdk[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.cmdk-panel{width:min(560px,100%);border-radius:24px;overflow:hidden;animation:qvIn .3s var(--spring)}
+.cmdk-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+.cmdk-in svg{width:18px;height:18px;color:var(--faint);flex:none}
+.cmdk-in input{flex:1;background:transparent;border:0;outline:none;font-size:16px;letter-spacing:-.01em}
+.cmdk-in input::placeholder{color:var(--faint)}
+.cmdk-list{max-height:min(52vh,420px);overflow-y:auto;padding:8px;list-style:none}
+.cmdk-list li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer;font-size:14.5px}
+.cmdk-list li[aria-selected="true"]{background:var(--glass-hi)}
+.cmdk-list li img{width:32px;height:32px;border-radius:9px;object-fit:cover;flex:none;background:#141419}
+.cmdk-list .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--chip);flex:none}
+.cmdk-list .ic svg{width:16px;height:16px}
+.cmdk-list .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-list .s{font-size:12.5px;color:var(--sub);flex:none}
+.cmdk-empty{padding:26px 12px;text-align:center;color:var(--sub);font-size:14px}
+
+/* ---------------- footer ---------------- */
+footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:13px;color:var(--faint);letter-spacing:-.005em}
+footer a{color:var(--sub);text-decoration:none}
+footer a:hover{color:var(--txt)}
+
+/* ---------------- reveal ---------------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.pop{animation:cardIn .55s var(--spring) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -173,295 +411,902 @@ footer a:hover{color:#fff}
 
 <div class="bg" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="grid"></div>
+  <div class="bg-grid"></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><clipPath id="squircle" clipPathUnits="objectBoundingBox"><path id="sqPath"/></clipPath></defs>
 </svg>
 
-<main class="page">
-
-  <!-- decorative launcher widgets -->
-  <div class="decor" aria-hidden="true">
-    <div class="wg w1">? <b>21°</b>&nbsp;Clear</div>
-    <div class="wg w2"><span id="clockWg"><b>--:--</b></span>&nbsp;· Today</div>
-    <div class="wg w3">?&nbsp;<b>Neon Skyline</b>&nbsp;playing</div>
-  </div>
-
-  <!-- ================= PROFILE ================= -->
-  <header class="hero">
-    <div class="avatar">
-      <div class="avatar-clip" id="avatarClip">
-        <img src="https://pbs.twimg.com/profile_images/2022664367934939136/H8xkbllu_400x400.jpg"
-             alt="Kamran Mokhtar profile photo" width="116" height="116">
-      </div>
-      <span class="tick" role="img" aria-label="Active"></span>
+<!-- ================= NAV ================= -->
+<div class="nav">
+  <nav class="nav-in glass" aria-label="Primary">
+    <a class="brand" href="#top">
+      <img src="https://pbs.twimg.com/profile_images/2022664367934939136/H8xkbllu_400x400.jpg" alt="" width="34" height="34">
+      <b>iModKit</b><span>@imodkit.widgys</span>
+    </a>
+    <div class="nav-links">
+      <a href="#shop" aria-current="true">Widget Shop</a>
+      <a href="#links">Links</a>
+      <a href="#trending">Trending</a>
     </div>
-    <h1>Kamran Mokhtar</h1>
-    <p class="handle">@imodkit.widgys</p>
-    <p class="bio">Passionate widget designer who meticulously merges creativity with functionality — keen&nbsp;eye for detail, with functionality always paramount</p>
-  </header>
-
-  <!-- ================= LINK CARDS ================= -->
-  <nav class="links" aria-label="Links">
-
-    <a class="link-card" href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">
-      <span class="chip kofi" aria-hidden="true">
-        <!-- Ko-fi cup -->
-        <svg viewBox="0 0 24 24"><path fill="#FF5E5B" d="M3.2 5.5h12.6a1.2 1.2 0 0 1 1.2 1.2v8.6a4.2 4.2 0 0 1-4.2 4.2H6.2a4.2 4.2 0 0 1-4.2-4.2V6.7a1.2 1.2 0 0 1 1.2-1.2z"/><path fill="none" stroke="#FF5E5B" stroke-width="1.9" stroke-linecap="round" d="M17.6 8.6h1.3a2.7 2.7 0 1 1 0 5.4h-1.5"/><path fill="#fff" d="M9.6 16.4 6.7 13.5a2.15 2.15 0 1 1 2.9-3.16 2.15 2.15 0 1 1 2.9 3.16z"/></svg>
-      </span>
-      <span class="lc-meta"><span class="lc-name">Ko-fi Shop</span><br><span class="lc-sub">widget &amp; icon packs</span></span>
-      <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    <button class="icon-btn" id="searchBtn" aria-label="Search the shop (Command K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" id="themeIcon"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn" href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">
+      Ko-fi Shop
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
-
-    <a class="link-card" href="https://imodkit.gumroad.com/" target="_blank" rel="noopener noreferrer">
-      <span class="chip gum" aria-hidden="true">
-        <!-- Gumroad logo — official lowercase “g” mark -->
-        <svg viewBox="0 0 24 24"><path fill="#000" d="M11.993 5.12c4.48 0 5.995 3.025 6.064 4.744h-3.239c-.069-.962-.897-2.406-2.896-2.406-2.136 0-3.514 1.857-3.514 4.126 0 2.27 1.378 4.125 3.514 4.125 1.93 0 2.758-1.512 3.103-3.025h-3.103v-1.238h6.509v6.327h-2.855v-3.989c-.207 1.444-1.102 4.264-4.617 4.264-3.516 0-5.584-2.82-5.584-6.326 0-3.645 2.276-6.602 6.618-6.602z"/></svg>
-      </span>
-      <span class="lc-meta"><span class="lc-name">Gumroad</span><br><span class="lc-sub">Widget Gallery</span></span>
-      <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </a>
-
-    <a class="link-card" href="https://t.me/ioscustomization" target="_blank" rel="noopener noreferrer">
-      <span class="chip tg" aria-hidden="true">
-        <!-- Telegram logo — original brand SVG -->
-        <svg viewBox="-12 -12 264 264">
-          <defs><linearGradient id="tgd" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/>
-          </linearGradient></defs>
-          <circle cx="120" cy="120" r="120" fill="url(#tgd)"/>
-          <path fill="#C8DAEA" d="M98 175c-3.888 0-3.227-1.468-4.568-5.17L82 132.207 170 80"/>
-          <path fill="#A9C9DD" d="M98 175c3 0 4.325-1.372 6-3l16-15.558-19.75-11.91"/>
-          <path fill="#fff" d="M100.144 144.446l45.912 33.93c5.24 2.89 9.024 1.394 10.336-4.861l18.744-88.372c1.912-8.652-3.48-12.57-9.44-10.004l-110.09 42.475c-8.452 3.385-8.4 8.11-1.455 10.21l31.163 9.73 72.14-45.524c3.22-1.955 6.17-.904 3.75 1.999z"/>
-        </svg>
-      </span>
-      <span class="lc-meta"><span class="lc-name">Telegram</span><br><span class="lc-sub">Widgy widgets &amp; wallpapers</span></span>
-      <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </a>
-
-    <a class="link-card" href="https://x.com/Kmokhtar79" target="_blank" rel="noopener noreferrer">
-      <span class="chip x" aria-hidden="true">
-        <!-- X logo -->
-        <svg viewBox="0 0 24 24"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-      </span>
-      <span class="lc-meta"><span class="lc-name">X</span><br><span class="lc-sub">@Kmokhtar79</span></span>
-      <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </a>
-
-    <a class="link-card" href="https://www.instagram.com/imodkit.widgys" target="_blank" rel="noopener noreferrer">
-      <span class="chip ig" aria-hidden="true">
-        <!-- Instagram glyph, brand gradient -->
-        <svg viewBox="0 0 24 24" fill="none">
-          <defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#F58529"/>
-            <stop offset=".55" stop-color="#DD2A7B"/><stop offset=".8" stop-color="#8134AF"/>
-            <stop offset="1" stop-color="#515BD4"/></linearGradient></defs>
-          <rect x="3" y="3" width="18" height="18" rx="5.2" stroke="url(#igg)" stroke-width="1.9"/>
-          <circle cx="12" cy="12" r="4.1" stroke="url(#igg)" stroke-width="1.9"/>
-          <circle cx="17.2" cy="6.8" r="1.25" fill="url(#igg)"/>
-        </svg>
-      </span>
-      <span class="lc-meta"><span class="lc-name">Instagram</span><br><span class="lc-sub">@imodkit.widgys</span></span>
-      <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </a>
-
+    <span class="progress" aria-hidden="true"></span>
   </nav>
+</div>
 
-  <!-- ================= SHOP CAROUSEL ================= -->
-  <section aria-label="Ko-fi shop">
+<main class="wrap" id="top">
+
+  <!-- ================= HERO BENTO ================= -->
+  <section class="hero" aria-label="Profile">
+
+    <div class="tile profile glass reveal">
+      <div>
+        <div class="p-top">
+          <div class="avatar">
+            <div class="avatar-clip" id="avatarClip">
+              <img src="https://pbs.twimg.com/profile_images/2022664367934939136/H8xkbllu_400x400.jpg"
+                   alt="Kamran Mokhtar profile photo" width="104" height="104">
+            </div>
+            <span class="tick" role="img" aria-label="Active"></span>
+          </div>
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Available for custom work</span>
+            <h1>Kamran Mokhtar</h1>
+            <p class="handle">@imodkit.widgys</p>
+          </div>
+        </div>
+        <p class="bio">Passionate widget designer who meticulously merges creativity with functionality — keen&nbsp;eye for detail, with functionality always paramount</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statPacks">16</b><span>Widget packs &amp; themes</span></div>
+        <div class="stat"><b id="statSold">442</b><span>Packs sold on Ko-fi</span></div>
+        <div class="stat"><b>$3</b><span>Starting price</span></div>
+      </div>
+    </div>
+
+    <div class="tile clock glass reveal" style="transition-delay:60ms">
+      <span class="wlabel">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Local time
+      </span>
+      <div class="clock-time" id="clockTime">--:--</div>
+      <div class="clock-date" id="clockDate">—</div>
+      <div class="clock-bar" aria-hidden="true">
+        <i style="--p:.22"></i><i style="--p:.48"></i><i style="--p:.71"></i><i style="--p:.93"></i><i style="--p:.6"></i><i style="--p:.35"></i><i style="--p:.8"></i>
+      </div>
+    </div>
+
+    <div class="tile weather glass reveal" style="transition-delay:120ms">
+      <span class="wlabel">Weather</span>
+      <div class="weather-temp">21°</div>
+      <div class="weather-desc">Clear · H:24° L:16°</div>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="20" cy="20" r="9" fill="#ffd60a"/>
+        <g stroke="#ffd60a" stroke-width="3" stroke-linecap="round">
+          <path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.7 8.7l2.8 2.8M28.5 28.5l2.8 2.8M8.7 31.3l2.8-2.8M28.5 11.5l2.8-2.8"/>
+        </g>
+        <path fill="#fff" opacity=".92" d="M18 38a7 7 0 0 1 .6-13.96A9 9 0 0 1 36 26.6 6 6 0 0 1 35 38z"/>
+      </svg>
+    </div>
+
+    <div class="tile music glass reveal" style="transition-delay:160ms">
+      <span class="wlabel">Now playing</span>
+      <div class="music-row">
+        <div class="music-art" aria-hidden="true"></div>
+        <div>
+          <div class="music-name">Neon Skyline</div>
+          <div class="music-sub">Widgy · Lo-fi session</div>
+        </div>
+      </div>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- ================= LINK TILES ================= -->
+    <div class="tile links-tile glass reveal" id="links" style="transition-delay:200ms">
+      <div class="links-grid">
+
+        <a class="link-card" href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">
+          <span class="chip-i kofi" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#FF5E5B" d="M3.2 5.5h12.6a1.2 1.2 0 0 1 1.2 1.2v8.6a4.2 4.2 0 0 1-4.2 4.2H6.2a4.2 4.2 0 0 1-4.2-4.2V6.7a1.2 1.2 0 0 1 1.2-1.2z"/><path fill="none" stroke="#FF5E5B" stroke-width="1.9" stroke-linecap="round" d="M17.6 8.6h1.3a2.7 2.7 0 1 1 0 5.4h-1.5"/><path fill="#fff" d="M9.6 16.4 6.7 13.5a2.15 2.15 0 1 1 2.9-3.16 2.15 2.15 0 1 1 2.9 3.16z"/></svg>
+          </span>
+          <span class="lc-meta"><span class="lc-name">Ko-fi Shop</span><span class="lc-sub">widget &amp; icon packs</span></span>
+          <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://imodkit.gumroad.com/" target="_blank" rel="noopener noreferrer">
+          <span class="chip-i gum" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#000" d="M11.993 5.12c4.48 0 5.995 3.025 6.064 4.744h-3.239c-.069-.962-.897-2.406-2.896-2.406-2.136 0-3.514 1.857-3.514 4.126 0 2.27 1.378 4.125 3.514 4.125 1.93 0 2.758-1.512 3.103-3.025h-3.103v-1.238h6.509v6.327h-2.855v-3.989c-.207 1.444-1.102 4.264-4.617 4.264-3.516 0-5.584-2.82-5.584-6.326 0-3.645 2.276-6.602 6.618-6.602z"/></svg>
+          </span>
+          <span class="lc-meta"><span class="lc-name">Gumroad</span><span class="lc-sub">Widget Gallery</span></span>
+          <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://t.me/ioscustomization" target="_blank" rel="noopener noreferrer">
+          <span class="chip-i tg" aria-hidden="true">
+            <svg viewBox="-12 -12 264 264">
+              <defs><linearGradient id="tgd" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/>
+              </linearGradient></defs>
+              <circle cx="120" cy="120" r="120" fill="url(#tgd)"/>
+              <path fill="#C8DAEA" d="M98 175c-3.888 0-3.227-1.468-4.568-5.17L82 132.207 170 80"/>
+              <path fill="#A9C9DD" d="M98 175c3 0 4.325-1.372 6-3l16-15.558-19.75-11.91"/>
+              <path fill="#fff" d="M100.144 144.446l45.912 33.93c5.24 2.89 9.024 1.394 10.336-4.861l18.744-88.372c1.912-8.652-3.48-12.57-9.44-10.004l-110.09 42.475c-8.452 3.385-8.4 8.11-1.455 10.21l31.163 9.73 72.14-45.524c3.22-1.955 6.17-.904 3.75 1.999z"/>
+            </svg>
+          </span>
+          <span class="lc-meta"><span class="lc-name">Telegram</span><span class="lc-sub">Widgy widgets &amp; wallpapers</span></span>
+          <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://x.com/Kmokhtar79" target="_blank" rel="noopener noreferrer">
+          <span class="chip-i x" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </span>
+          <span class="lc-meta"><span class="lc-name">X</span><span class="lc-sub">@Kmokhtar79</span></span>
+          <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <a class="link-card" href="https://www.instagram.com/imodkit.widgys" target="_blank" rel="noopener noreferrer">
+          <span class="chip-i ig" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#F58529"/>
+                <stop offset=".55" stop-color="#DD2A7B"/><stop offset=".8" stop-color="#8134AF"/>
+                <stop offset="1" stop-color="#515BD4"/></linearGradient></defs>
+              <rect x="3" y="3" width="18" height="18" rx="5.2" stroke="url(#igg)" stroke-width="1.9"/>
+              <circle cx="12" cy="12" r="4.1" stroke="url(#igg)" stroke-width="1.9"/>
+              <circle cx="17.2" cy="6.8" r="1.25" fill="url(#igg)"/>
+            </svg>
+          </span>
+          <span class="lc-meta"><span class="lc-name">Instagram</span><span class="lc-sub">@imodkit.widgys</span></span>
+          <span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WIDGET SHOP ================= -->
+  <section class="shop reveal" id="shop" aria-label="Widget shop">
     <div class="shop-head">
-      <h2>From the Widget Shop</h2>
-      <a href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">Visit shop ?</a>
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Widget Shop · live from Ko-fi</span>
+        <h2>From the Widget Shop</h2>
+        <p>Hand-crafted iOS Widgy packs, themes and icon sets. Preview any pack here, then grab it on Ko-fi — every purchase supports new releases.</p>
+      </div>
+      <div class="shop-cta">
+        <button class="btn ghost" id="favFilter" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>
+          Saved <span id="favCount">0</span>
+        </button>
+        <a class="btn" href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">
+          Visit shop
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="car" id="car" tabindex="0" role="region" aria-label="Shop products — auto-scrolling carousel, drag or scroll">
-      <div class="car-track" id="carTrack"></div>
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="search" type="search" placeholder="Search packs, themes, names…" aria-label="Search the widget shop" autocomplete="off">
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="chips" role="group" aria-label="Filter">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="pack" aria-pressed="false">Packs</button>
+        <button class="chip" data-filter="theme" aria-pressed="false">Themes</button>
+        <button class="chip" data-filter="best" aria-pressed="false">Bestsellers</button>
+        <button class="chip" data-filter="under5" aria-pressed="false">Under $5</button>
+      </div>
+      <select class="sort" id="sort" aria-label="Sort products">
+        <option value="popular">Most popular</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
     </div>
-    <p class="hint">drag&nbsp;·&nbsp;scroll&nbsp;·&nbsp;tap&nbsp;a&nbsp;pack&nbsp;to&nbsp;open&nbsp;it&nbsp;on&nbsp;Ko-fi</p>
+
+    <!-- trending rail -->
+    <div id="trending">
+      <div class="rail-head">
+        <h3>Trending now</h3>
+        <div class="rail-nav">
+          <button class="icon-btn" id="railPrev" aria-label="Scroll trending left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="icon-btn" id="railNext" aria-label="Scroll trending right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="Trending packs — scroll horizontally">
+
+        <article class="card glass" data-id="vision-pro" data-name="Vision Pro" data-price="4" data-price-label="$4" data-sold="90" data-tags="theme best" data-url="https://ko-fi.com/s/ddca284132">
+          <div class="card-media">
+            <span class="rank">01</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/display/f56f3400-61d1-47db-8626-8d4779377a5d_img_8811.png" alt="Vision Pro — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save Vision Pro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/ddca284132" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">Vision Pro</h3><div class="meta"><span class="price">$4</span><span class="sold">90 sold</span></div></div>
+        </article>
+
+        <article class="card glass" data-id="k23-htc" data-name="K23 HTC" data-price="3" data-price-label="$3" data-sold="58" data-tags="theme best" data-url="https://ko-fi.com/s/28d6f4c152">
+          <div class="card-media">
+            <span class="rank">02</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/display/457d73fa-c0f2-40af-9cb2-c53f5c08e90b_thumb.png" alt="K23 HTC — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save K23 HTC" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/28d6f4c152" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">K23 HTC</h3><div class="meta"><span class="price">$3</span><span class="sold">58 sold</span></div></div>
+        </article>
+
+        <article class="card glass" data-id="carbon" data-name="Carbon" data-price="5" data-price-label="$5+" data-sold="51" data-tags="pack best" data-url="https://ko-fi.com/s/17e9b8329b">
+          <div class="card-media">
+            <span class="rank">03</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/post/a4815d2f-1b6e-41ee-88cc-d1a7001c3be4_carbonwidgypack-3.png" alt="Carbon — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save Carbon" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/17e9b8329b" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">Carbon</h3><div class="meta"><span class="price">$5+</span><span class="sold">51 sold</span></div></div>
+        </article>
+
+        <article class="card glass" data-id="sleek" data-name="Sleek" data-price="3" data-price-label="$3" data-sold="51" data-tags="theme best" data-url="https://ko-fi.com/s/1d81c96ffd">
+          <div class="card-media">
+            <span class="rank">04</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/display/c9017ab4-9f00-4fc5-8ecd-f028737f1f78_img_2174.png" alt="Sleek — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save Sleek" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/1d81c96ffd" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">Sleek</h3><div class="meta"><span class="price">$3</span><span class="sold">51 sold</span></div></div>
+        </article>
+
+        <article class="card glass" data-id="glacis" data-name="Glacis Widgy Pack" data-price="5" data-price-label="$5+" data-sold="32" data-tags="pack" data-url="https://ko-fi.com/s/bb46651ea0">
+          <div class="card-media">
+            <span class="rank">05</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/post/c6e0e4c3-74d2-46f4-89d6-70d5310aa278_gn7g20yuyfykn007qqx0f5hej384.png" alt="Glacis Widgy Pack — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save Glacis Widgy Pack" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/bb46651ea0" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">Glacis Widgy Pack</h3><div class="meta"><span class="price">$5+</span><span class="sold">32 sold</span></div></div>
+        </article>
+
+        <article class="card glass" data-id="k26" data-name="K26" data-price="3" data-price-label="$3" data-sold="29" data-tags="theme" data-url="https://ko-fi.com/s/25426fca5d">
+          <div class="card-media">
+            <span class="rank">06</span>
+            <img src="https://storage.ko-fi.com/cdn/useruploads/display/55b2b624-e4c8-48ea-ba1e-244e390eb150_mockup.png" alt="K26 — Ko-fi shop preview" loading="lazy" decoding="async">
+            <button class="fav" data-act="fav" aria-label="Save K26" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+            <div class="card-actions">
+              <button class="act" data-act="view">Preview</button>
+              <a class="act primary" href="https://ko-fi.com/s/25426fca5d" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+            </div>
+          </div>
+          <div class="card-body"><h3 class="card-name">K26</h3><div class="meta"><span class="price">$3</span><span class="sold">29 sold</span></div></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="count-line">
+      <span><b id="countNum">16</b> products</span>
+      <button class="chip" id="resetBtn" hidden>Reset filters</button>
+    </div>
+
+    <!-- product grid -->
+    <div class="grid" id="grid">
+
+      <article class="card glass pop" style="--i:0" data-id="glacis" data-name="Glacis Widgy Pack" data-price="5" data-price-label="$5+" data-sold="32" data-tags="pack" data-url="https://ko-fi.com/s/bb46651ea0">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/c6e0e4c3-74d2-46f4-89d6-70d5310aa278_gn7g20yuyfykn007qqx0f5hej384.png" alt="Glacis Widgy Pack — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Glacis Widgy Pack" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/bb46651ea0" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Glacis Widgy Pack</h3><div class="meta"><span class="price">$5+</span><span class="sold">32 sold</span><span class="tag">Pack</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:1" data-id="glance" data-name="Glance" data-price="5" data-price-label="$5" data-sold="7" data-tags="theme" data-url="https://ko-fi.com/s/4f7237e242">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/d4ccf062-a682-4c16-bf06-43df4a10fdf9_glance.png" alt="Glance — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Glance" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/4f7237e242" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Glance</h3><div class="meta"><span class="price">$5</span><span class="sold">7 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:2" data-id="eighteen" data-name="Eighteen" data-price="6" data-price-label="$6" data-sold="10" data-tags="theme" data-url="https://ko-fi.com/s/577937293c">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/109a9d8c-0810-40fd-a1ae-9d8b4bf5246f_eighteen.png" alt="Eighteen — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Eighteen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/577937293c" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Eighteen</h3><div class="meta"><span class="price">$6</span><span class="sold">10 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:3" data-id="pipi" data-name="Pi Pi Widgy Pack Vol.8" data-price="5" data-price-label="$5+" data-sold="9" data-tags="pack" data-url="https://ko-fi.com/s/8af7d6a70b">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/573f1a93-d286-45b1-b9ab-351f4d70fff0_pipi-home2.png" alt="Pi Pi Widgy Pack Vol.8 — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Pi Pi Widgy Pack Vol.8" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/8af7d6a70b" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Pi Pi Widgy Pack Vol.8</h3><div class="meta"><span class="price">$5+</span><span class="sold">9 sold</span><span class="tag">Pack</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:4" data-id="aryamod" data-name="AryaMod’s Private Drive" data-price="5" data-price-label="$5" data-sold="24" data-tags="pack" data-url="https://ko-fi.com/s/a9d9b4bdb5">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/2e873a98-25e9-4b02-8c3e-15978dd2f802_aryamodprivatedrive,small.png" alt="AryaMod’s Private Drive — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save AryaMod’s Private Drive" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/a9d9b4bdb5" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">AryaMod’s Private Drive</h3><div class="meta"><span class="price">$5</span><span class="sold">24 sold</span><span class="tag">Pack</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:5" data-id="harmony" data-name="Harmony Hub" data-price="4" data-price-label="$4+" data-sold="6" data-tags="theme under5" data-url="https://ko-fi.com/s/7bd7c120e0">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/7b4cf8b8-7b14-4bc5-a4ec-327e56bfe118_harmonyhub.png" alt="Harmony Hub — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Harmony Hub" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/7bd7c120e0" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Harmony Hub</h3><div class="meta"><span class="price">$4+</span><span class="sold">6 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:6" data-id="smart" data-name="Smart" data-price="6" data-price-label="$6+" data-sold="2" data-tags="theme" data-url="https://ko-fi.com/s/4d24c97115">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/ceca7b1e-39b9-4e3b-9df5-c532fd25f284_.png" alt="Smart — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Smart" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/4d24c97115" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Smart</h3><div class="meta"><span class="price">$6+</span><span class="sold">2 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:7" data-id="carbon" data-name="Carbon" data-price="5" data-price-label="$5+" data-sold="51" data-tags="pack best" data-url="https://ko-fi.com/s/17e9b8329b">
+        <div class="card-media">
+          <span class="badge">Bestseller</span>
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/a4815d2f-1b6e-41ee-88cc-d1a7001c3be4_carbonwidgypack-3.png" alt="Carbon — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Carbon" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/17e9b8329b" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Carbon</h3><div class="meta"><span class="price">$5+</span><span class="sold">51 sold</span><span class="tag">Pack</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:8" data-id="sleek" data-name="Sleek" data-price="3" data-price-label="$3" data-sold="51" data-tags="theme best under5" data-url="https://ko-fi.com/s/1d81c96ffd">
+        <div class="card-media">
+          <span class="badge">Bestseller</span>
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/c9017ab4-9f00-4fc5-8ecd-f028737f1f78_img_2174.png" alt="Sleek — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Sleek" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/1d81c96ffd" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Sleek</h3><div class="meta"><span class="price">$3</span><span class="sold">51 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:9" data-id="nugget" data-name="Nugget" data-price="5" data-price-label="$5" data-sold="21" data-tags="theme" data-url="https://ko-fi.com/s/58efd26107">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/a91394fe-ec4d-43fa-bc49-8719df1f021f_showcase.png" alt="Nugget — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Nugget" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/58efd26107" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Nugget</h3><div class="meta"><span class="price">$5</span><span class="sold">21 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:10" data-id="k23-htc" data-name="K23 HTC" data-price="3" data-price-label="$3" data-sold="58" data-tags="theme best under5" data-url="https://ko-fi.com/s/28d6f4c152">
+        <div class="card-media">
+          <span class="badge">Bestseller</span>
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/457d73fa-c0f2-40af-9cb2-c53f5c08e90b_thumb.png" alt="K23 HTC — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save K23 HTC" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/28d6f4c152" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">K23 HTC</h3><div class="meta"><span class="price">$3</span><span class="sold">58 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:11" data-id="k26" data-name="K26" data-price="3" data-price-label="$3" data-sold="29" data-tags="theme under5" data-url="https://ko-fi.com/s/25426fca5d">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/55b2b624-e4c8-48ea-ba1e-244e390eb150_mockup.png" alt="K26 — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save K26" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/25426fca5d" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">K26</h3><div class="meta"><span class="price">$3</span><span class="sold">29 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:12" data-id="astral" data-name="Astral" data-price="5" data-price-label="$5" data-sold="28" data-tags="theme" data-url="https://ko-fi.com/s/0fe4567e87">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/502d9305-dc8c-455f-bdb5-77297f273ad2_img_4882.jpeg" alt="Astral — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Astral" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/0fe4567e87" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Astral</h3><div class="meta"><span class="price">$5</span><span class="sold">28 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:13" data-id="vision-pro" data-name="Vision Pro" data-price="4" data-price-label="$4" data-sold="90" data-tags="theme best under5" data-url="https://ko-fi.com/s/ddca284132">
+        <div class="card-media">
+          <span class="badge">Bestseller</span>
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/f56f3400-61d1-47db-8626-8d4779377a5d_img_8811.png" alt="Vision Pro — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Vision Pro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/ddca284132" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Vision Pro</h3><div class="meta"><span class="price">$4</span><span class="sold">90 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:14" data-id="poncho" data-name="Poncho" data-price="0" data-price-label="Ko-fi" data-sold="0" data-tags="theme" data-url="https://ko-fi.com/s/232c12fc68">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/post/a4e2dfc5-682a-4cbf-916f-dbaaec40fa0f_img_7378.png" alt="Poncho — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save Poncho" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/232c12fc68" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">Poncho</h3><div class="meta"><span class="price">Ko-fi</span><span class="sold">See on Ko-fi</span><span class="tag">Theme</span></div></div>
+      </article>
+
+      <article class="card glass pop" style="--i:15" data-id="blvck" data-name="BLVCK" data-price="5" data-price-label="$5" data-sold="24" data-tags="theme" data-url="https://ko-fi.com/s/efa8a40e8b">
+        <div class="card-media">
+          <img src="https://storage.ko-fi.com/cdn/useruploads/display/f4d37b37-34e0-478e-8d68-2722d7f9cef5_thumb.png" alt="BLVCK — Ko-fi shop preview" loading="lazy" decoding="async">
+          <button class="fav" data-act="fav" aria-label="Save BLVCK" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg></button>
+          <div class="card-actions">
+            <button class="act" data-act="view">Preview</button>
+            <a class="act primary" href="https://ko-fi.com/s/efa8a40e8b" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+          </div>
+        </div>
+        <div class="card-body"><h3 class="card-name">BLVCK</h3><div class="meta"><span class="price">$5</span><span class="sold">24 sold</span><span class="tag">Theme</span></div></div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <b>No packs match that search</b>
+      Try another keyword, or reset the filters to see all 16 products.
+    </div>
   </section>
 
   <footer>
-    Widgets crafted for <b>iOS&nbsp;Widgy</b><br>
-    <a href="https://ko-fi.com/imodkit" target="_blank" rel="noopener noreferrer">ko-fi.com/imodkit</a> ·
-    <a href="https://imodkit.gumroad.com/" target="_blank" rel="noopener noreferrer">imodkit.gumroad.com</a>
+    <span>Widgets crafted for <b>iOS&nbsp;Widgy</b></span>
+    <span>
+      <a href="https://ko-fi.com/imodkit" target="_blank" rel="noopener noreferrer">ko-fi.com/imodkit</a> ·
+      <a href="https://imodkit.gumroad.com/" target="_blank" rel="noopener noreferrer">imodkit.gumroad.com</a>
+    </span>
   </footer>
 
 </main>
 
+<!-- ================= QUICK VIEW ================= -->
+<dialog id="qv" aria-label="Product preview">
+  <div class="qv glass">
+    <div class="qv-media">
+      <button class="icon-btn qv-close" id="qvClose" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img id="qvImg" src="https://storage.ko-fi.com/cdn/useruploads/display/f56f3400-61d1-47db-8626-8d4779377a5d_img_8811.png" alt="">
+    </div>
+    <div class="qv-body">
+      <span class="eyebrow" id="qvTag">Theme</span>
+      <h3 id="qvName">Vision Pro</h3>
+      <div class="qv-meta">
+        <span class="qv-price" id="qvPrice">$4</span>
+        <span class="sold" id="qvSold">90 sold</span>
+      </div>
+      <p class="qv-desc" id="qvDesc">A Widgy-ready pack by Kamran Mokhtar. Open it on Ko-fi for the full preview gallery, included files and instant download.</p>
+      <div class="qv-list">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Instant download on Ko-fi</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Built for iOS Widgy</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Supports future updates</div>
+      </div>
+      <div class="qv-foot">
+        <a class="btn" id="qvLink" href="https://ko-fi.com/S6S2H2VS1/shop" target="_blank" rel="noopener noreferrer">Get it on Ko-fi ↗</a>
+        <button class="btn ghost" id="qvFav">Save</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-panel glass" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="cmdk-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Search packs, themes and links…" autocomplete="off" aria-label="Search">
+    </div>
+    <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+  </div>
+</div>
+
 <script>
 "use strict";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* ---------- true squircle for the avatar frame (superellipse, n˜4.6) ---------- */
+/* ---------- true squircle for the avatar frame (superellipse, n≈4.6) ---------- */
 (function(){
   const n = 4.6, N = 30, pts = [];
   const f = c => Math.sign(c) * Math.pow(Math.abs(c), 2 / n);
-  for (let i = 0; i <= N; i++){                       // quarter arc, angle 0?90°
+  for (let i = 0; i <= N; i++){
     const t = (i / N) * Math.PI / 2;
-    pts.push([f(Math.cos(t)), f(Math.sin(t))]);       // x:1?0 , y:0?1
+    pts.push([f(Math.cos(t)), f(Math.sin(t))]);
   }
-  const q = [[ 1, 1],[ -1, 1],[-1,-1],[ 1,-1]];       // quadrant mirrors
+  const q = [[1,1],[-1,1],[-1,-1],[1,-1]];
   let d = "";
-  q.forEach(([sx,sy], qi) => {
+  q.forEach(([sx, sy], qi) => {
     const seg = qi === 0 ? pts : pts.slice().reverse();
-    seg.forEach(([x,y], i) => {
+    seg.forEach(([x, y], i) => {
       const X = (0.5 + sx * x * 0.5).toFixed(4), Y = (0.5 + sy * y * 0.5).toFixed(4);
-      d += (qi===0 && i===0 ? "M" : "L") + X + "," + Y;
+      d += (qi === 0 && i === 0 ? "M" : "L") + X + "," + Y;
     });
   });
-  document.getElementById("sqPath").setAttribute("d", d + "Z");
-  document.getElementById("avatarClip").style.clipPath = "url(#squircle)";
-  document.getElementById("avatarClip").style.borderRadius = "0";
+  $("#sqPath").setAttribute("d", d + "Z");
+  const clip = $("#avatarClip");
+  clip.style.clipPath = "url(#squircle)";
+  clip.style.borderRadius = "0";
 })();
 
 /* ---------- live clock widget ---------- */
 (function(){
-  const el = document.getElementById("clockWg");
+  const t = $("#clockTime"), d = $("#clockDate");
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function tick(){
-    const d = new Date();
-    el.innerHTML = "<b>" + String(d.getHours()).padStart(2,"0") + ":" +
-                   String(d.getMinutes()).padStart(2,"0") + "</b>";
+    const now = new Date();
+    t.textContent = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+    d.textContent = days[now.getDay()] + ", " + months[now.getMonth()] + " " + now.getDate();
   }
-  tick(); setInterval(tick, 15000);
+  tick(); setInterval(tick, 10000);
 })();
 
-/* ---------- shop data — 16 real products, live from ko-fi.com/imodkit/shop ----------
-   images + sold counts fetched from Ko-fi (storage.ko-fi.com CDN), Aug 2026            */
-const PRODUCTS = [
- {n:"Glacis Widgy Pack",           sold:32, price:"$5+", img:"https://storage.ko-fi.com/cdn/useruploads/post/c6e0e4c3-74d2-46f4-89d6-70d5310aa278_gn7g20yuyfykn007qqx0f5hej384.png",              u:"https://ko-fi.com/s/bb46651ea0"},
- {n:"Glance",                      sold:7,  price:"$5",  img:"https://storage.ko-fi.com/cdn/useruploads/post/d4ccf062-a682-4c16-bf06-43df4a10fdf9_glance.png",                                                 u:"https://ko-fi.com/s/4f7237e242"},
- {n:"Eighteen",                    sold:10, price:"$6",  img:"https://storage.ko-fi.com/cdn/useruploads/post/109a9d8c-0810-40fd-a1ae-9d8b4bf5246f_eighteen.png",                                               u:"https://ko-fi.com/s/577937293c"},
- {n:"Pi Pi Widgy Pack Vol.8",      sold:9,  price:"$5+", img:"https://storage.ko-fi.com/cdn/useruploads/post/573f1a93-d286-45b1-b9ab-351f4d70fff0_pipi-home2.png",                                             u:"https://ko-fi.com/s/8af7d6a70b"},
- {n:"AryaMod\u2019s Private Drive",sold:24, price:"$5",  img:"https://storage.ko-fi.com/cdn/useruploads/post/2e873a98-25e9-4b02-8c3e-15978dd2f802_aryamodprivatedrive,small.png",                              u:"https://ko-fi.com/s/a9d9b4bdb5"},
- {n:"Harmony Hub",                 sold:6,  price:"$4+", img:"https://storage.ko-fi.com/cdn/useruploads/post/7b4cf8b8-7b14-4bc5-a4ec-327e56bfe118_harmonyhub.png",                                             u:"https://ko-fi.com/s/7bd7c120e0"},
- {n:"Smart",                       sold:2,  price:"$6+", img:"https://storage.ko-fi.com/cdn/useruploads/post/ceca7b1e-39b9-4e3b-9df5-c532fd25f284_.png",                                                       u:"https://ko-fi.com/s/4d24c97115"},
- {n:"Carbon",                      sold:51, price:"$5+", img:"https://storage.ko-fi.com/cdn/useruploads/post/a4815d2f-1b6e-41ee-88cc-d1a7001c3be4_carbonwidgypack-3.png",                                      u:"https://ko-fi.com/s/17e9b8329b"},
- {n:"Sleek",                       sold:51, price:"$3",  img:"https://storage.ko-fi.com/cdn/useruploads/display/c9017ab4-9f00-4fc5-8ecd-f028737f1f78_img_2174.png",                                            u:"https://ko-fi.com/s/1d81c96ffd"},
- {n:"Nugget",                      sold:21, price:"$5",  img:"https://storage.ko-fi.com/cdn/useruploads/display/a91394fe-ec4d-43fa-bc49-8719df1f021f_showcase.png",                                            u:"https://ko-fi.com/s/58efd26107"},
- {n:"K23 HTC",                     sold:58, price:"$3",  img:"https://storage.ko-fi.com/cdn/useruploads/display/457d73fa-c0f2-40af-9cb2-c53f5c08e90b_thumb.png",                                               u:"https://ko-fi.com/s/28d6f4c152"},
- {n:"K26",                         sold:29, price:"$3",  img:"https://storage.ko-fi.com/cdn/useruploads/display/55b2b624-e4c8-48ea-ba1e-244e390eb150_mockup.png",                                              u:"https://ko-fi.com/s/25426fca5d"},
- {n:"Astral",                      sold:28, price:"$5",  img:"https://storage.ko-fi.com/cdn/useruploads/display/502d9305-dc8c-455f-bdb5-77297f273ad2_img_4882.jpeg",                                           u:"https://ko-fi.com/s/0fe4567e87"},
- {n:"Vision Pro",                  sold:90, price:"$4",  img:"https://storage.ko-fi.com/cdn/useruploads/display/f56f3400-61d1-47db-8626-8d4779377a5d_img_8811.png",                                            u:"https://ko-fi.com/s/ddca284132"},
- {n:"Poncho",                      sold:null, price:null, img:"https://storage.ko-fi.com/cdn/useruploads/post/a4e2dfc5-682a-4cbf-916f-dbaaec40fa0f_img_7378.png",                                              u:"https://ko-fi.com/s/232c12fc68"},
- {n:"BLVCK",                       sold:24, price:"$5",  img:"https://storage.ko-fi.com/cdn/useruploads/display/f4d37b37-34e0-478e-8d68-2722d7f9cef5_thumb.png",                                               u:"https://ko-fi.com/s/efa8a40e8b"}
+/* ---------- theme ---------- */
+const themeBtn = $("#themeBtn"), themeIcon = $("#themeIcon");
+const SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/>';
+const MOON = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+function applyTheme(mode){
+  document.documentElement.dataset.theme = mode;
+  themeIcon.innerHTML = mode === "light" ? SUN : MOON;
+  try { localStorage.setItem("imodkit:theme", mode); } catch(e){}
+}
+(function(){
+  let saved = null;
+  try { saved = localStorage.getItem("imodkit:theme"); } catch(e){}
+  applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
+})();
+themeBtn.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+
+/* ---------- shop data (read from the DOM — single source of truth) ---------- */
+const grid = $("#grid");
+const cards = $$(".card", grid);
+const rail = $("#rail");
+const PRODUCTS = cards.map(c => ({
+  el: c,
+  id: c.dataset.id,
+  name: c.dataset.name,
+  price: Number(c.dataset.price) || 0,
+  priceLabel: c.dataset.priceLabel,
+  sold: Number(c.dataset.sold) || 0,
+  tags: (c.dataset.tags || "").split(" "),
+  url: c.dataset.url,
+  img: $("img", c).src
+}));
+
+/* header stats */
+(function(){
+  const total = PRODUCTS.reduce((s, p) => s + p.sold, 0);
+  $("#statPacks").textContent = PRODUCTS.length;
+  $("#statSold").textContent = total;
+})();
+
+/* ---------- favourites ---------- */
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("imodkit:favs") || "[]")); } catch(e){}
+function saveFavs(){ try { localStorage.setItem("imodkit:favs", JSON.stringify([...favs])); } catch(e){} }
+function syncFavButtons(){
+  $$(".fav").forEach(b => {
+    const card = b.closest(".card");
+    const on = favs.has(card.dataset.id);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  $("#favCount").textContent = favs.size;
+  const qvId = $("#qv").dataset.id;
+  if (qvId) $("#qvFav").textContent = favs.has(qvId) ? "Saved ♥" : "Save";
+}
+function toggleFav(id, btn){
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  saveFavs(); syncFavButtons();
+  if (btn){ btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+  if (state.onlyFavs) apply();
+}
+syncFavButtons();
+
+/* ---------- filter / sort / search ---------- */
+const state = { q: "", filter: "all", sort: "popular", onlyFavs: false };
+const searchInput = $("#search");
+const emptyEl = $("#empty");
+const resetBtn = $("#resetBtn");
+
+function matches(p){
+  if (state.onlyFavs && !favs.has(p.id)) return false;
+  if (state.filter === "pack"   && !p.tags.includes("pack")) return false;
+  if (state.filter === "theme"  && !p.tags.includes("theme")) return false;
+  if (state.filter === "best"   && !p.tags.includes("best")) return false;
+  if (state.filter === "under5" && !(p.price > 0 && p.price < 5)) return false;
+  if (state.q){
+    const hay = (p.name + " " + p.tags.join(" ") + " " + p.priceLabel).toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+function sortCards(){
+  const order = [...cards];
+  const by = {
+    "popular":    (a, b) => (+b.dataset.sold) - (+a.dataset.sold),
+    "price-asc":  (a, b) => ((+a.dataset.price || 99) - (+b.dataset.price || 99)) || ((+b.dataset.sold) - (+a.dataset.sold)),
+    "price-desc": (a, b) => ((+b.dataset.price) - (+a.dataset.price)) || ((+b.dataset.sold) - (+a.dataset.sold)),
+    "name":       (a, b) => a.dataset.name.localeCompare(b.dataset.name)
+  }[state.sort];
+  order.sort(by).forEach(c => grid.appendChild(c));
+}
+function apply(){
+  const run = () => {
+    sortCards();
+    let n = 0;
+    cards.forEach(c => {
+      const p = PRODUCTS.find(x => x.el === c);
+      const show = matches(p);
+      c.hidden = !show;
+      if (show){
+        c.style.setProperty("--i", n);
+        n++;
+      }
+    });
+    $("#countNum").textContent = n;
+    emptyEl.hidden = n > 0;
+    resetBtn.hidden = !(state.q || state.filter !== "all" || state.onlyFavs);
+  };
+  if (document.startViewTransition && !REDUCED) document.startViewTransition(run); else run();
+}
+
+searchInput.addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+$$(".chips .chip").forEach(chip => chip.addEventListener("click", () => {
+  $$(".chips .chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+  chip.setAttribute("aria-pressed", "true");
+  state.filter = chip.dataset.filter;
+  apply();
+}));
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; apply(); });
+const favFilter = $("#favFilter");
+favFilter.addEventListener("click", () => {
+  state.onlyFavs = !state.onlyFavs;
+  favFilter.setAttribute("aria-pressed", String(state.onlyFavs));
+  favFilter.classList.toggle("btn", state.onlyFavs);
+  favFilter.classList.toggle("ghost", !state.onlyFavs);
+  apply();
+});
+resetBtn.addEventListener("click", () => {
+  state.q = ""; state.filter = "all"; state.sort = "popular"; state.onlyFavs = false;
+  searchInput.value = "";
+  $$(".chips .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === "all")));
+  favFilter.setAttribute("aria-pressed", "false");
+  favFilter.classList.remove("btn"); favFilter.classList.add("ghost");
+  apply();
+});
+
+/* ---------- pointer spotlight on cards ---------- */
+document.addEventListener("pointermove", e => {
+  const card = e.target.closest && e.target.closest(".card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  card.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+/* ---------- quick view ---------- */
+const qv = $("#qv");
+function openQuickView(card){
+  const p = PRODUCTS.find(x => x.el === card) || {
+    id: card.dataset.id, name: card.dataset.name, priceLabel: card.dataset.priceLabel,
+    sold: Number(card.dataset.sold) || 0, tags: (card.dataset.tags || "").split(" "),
+    url: card.dataset.url, img: $("img", card).src
+  };
+  qv.dataset.id = p.id;
+  $("#qvImg").src = p.img;
+  $("#qvImg").alt = p.name + " — Ko-fi shop preview";
+  $("#qvName").textContent = p.name;
+  $("#qvPrice").textContent = p.priceLabel === "Ko-fi" ? "See price on Ko-fi" : p.priceLabel;
+  $("#qvSold").textContent = p.sold ? p.sold + " sold" : "New on the shop";
+  $("#qvTag").textContent = p.tags.includes("pack") ? "Widget pack" : "Theme";
+  $("#qvLink").href = p.url;
+  syncFavButtons();
+  if (typeof qv.showModal === "function") qv.showModal(); else qv.setAttribute("open", "");
+}
+$("#qvClose").addEventListener("click", () => qv.close());
+qv.addEventListener("click", e => { if (e.target === qv) qv.close(); });
+$("#qvFav").addEventListener("click", () => toggleFav(qv.dataset.id));
+
+/* card interactions */
+document.addEventListener("click", e => {
+  const favBtn = e.target.closest('[data-act="fav"]');
+  if (favBtn){ e.stopPropagation(); toggleFav(favBtn.closest(".card").dataset.id, favBtn); return; }
+  const viewBtn = e.target.closest('[data-act="view"]');
+  if (viewBtn){ e.stopPropagation(); openQuickView(viewBtn.closest(".card")); return; }
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".card");
+  if (card && !railDragMoved) openQuickView(card);
+});
+
+/* ---------- trending rail ---------- */
+let railDragMoved = false;
+$("#railPrev").addEventListener("click", () => rail.scrollBy({ left: -320, behavior: "smooth" }));
+$("#railNext").addEventListener("click", () => rail.scrollBy({ left: 320, behavior: "smooth" }));
+(function(){
+  let down = false, startX = 0, startLeft = 0;
+  rail.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, a")) return;
+    down = true; railDragMoved = false;
+    startX = e.clientX; startLeft = rail.scrollLeft;
+    rail.classList.add("dragging");
+    rail.setPointerCapture(e.pointerId);
+  });
+  rail.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) railDragMoved = true;
+    rail.scrollLeft = startLeft - dx;
+  });
+  const end = () => { down = false; rail.classList.remove("dragging"); setTimeout(() => { railDragMoved = false; }, 60); };
+  rail.addEventListener("pointerup", end);
+  rail.addEventListener("pointercancel", end);
+  rail.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") rail.scrollBy({ left: 300, behavior: "smooth" });
+    if (e.key === "ArrowLeft")  rail.scrollBy({ left: -300, behavior: "smooth" });
+  });
+})();
+
+/* ---------- command palette ---------- */
+const cmdk = $("#cmdk"), cmdkInput = $("#cmdkInput"), cmdkList = $("#cmdkList");
+const LINKS = [
+  { t: "Ko-fi Shop", s: "widget & icon packs", u: "https://ko-fi.com/S6S2H2VS1/shop" },
+  { t: "Gumroad", s: "Widget Gallery", u: "https://imodkit.gumroad.com/" },
+  { t: "Telegram", s: "Widgy widgets & wallpapers", u: "https://t.me/ioscustomization" },
+  { t: "X", s: "@Kmokhtar79", u: "https://x.com/Kmokhtar79" },
+  { t: "Instagram", s: "@imodkit.widgys", u: "https://www.instagram.com/imodkit.widgys" }
 ];
-
-/* ---------- build the track ---------- */
-const car   = document.getElementById("car");
-const track = document.getElementById("carTrack");
-
-function cardHTML(p, eager){
-  const chips =
-    (p.price ? `<span class="pchip price">${p.price}</span>` : "") +
-    (p.sold != null ? `<span class="pchip">${p.sold} sold</span>` : "");
-  return `<a class="prod" href="${p.u}" target="_blank" rel="noopener noreferrer" draggable="false">
-    <div class="prod-thumb"><img src="${p.img}" alt="${p.n} — Ko-fi shop preview"
-         ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async" draggable="false"></div>
-    <div class="prod-name">${p.n}</div>
-    <div class="pchips">${chips || '<span class="pchip">Ko-fi</span>'}</div></a>`;
+let cmdItems = [], cmdSel = 0;
+function renderCmd(){
+  const q = cmdkInput.value.trim().toLowerCase();
+  const prods = PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q) || p.tags.join(" ").includes(q))
+                        .slice(0, 8)
+                        .map(p => ({ t: p.name, s: p.priceLabel + (p.sold ? " · " + p.sold + " sold" : ""), u: p.url, img: p.img }));
+  const links = LINKS.filter(l => !q || l.t.toLowerCase().includes(q) || l.s.toLowerCase().includes(q))
+                     .map(l => ({ t: l.t, s: l.s, u: l.u, icon: true }));
+  cmdItems = [...prods, ...links];
+  cmdSel = 0;
+  if (!cmdItems.length){ cmdkList.innerHTML = '<li class="cmdk-empty">No matches</li>'; return; }
+  cmdkList.innerHTML = cmdItems.map((it, i) => `
+    <li role="option" data-i="${i}" aria-selected="${i === 0}">
+      ${it.img ? `<img src="${it.img}" alt="">` : `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>`}
+      <span class="t">${it.t}</span><span class="s">${it.s}</span>
+    </li>`).join("");
 }
-
-function buildSets(){
-  track.innerHTML = "";
-  const set = document.createElement("div");
-  set.className = "set";
-  set.innerHTML = PRODUCTS.map((p,i)=>cardHTML(p, i<4)).join("");
-  track.appendChild(set);
-  const setW = set.offsetWidth;
-  const need = Math.max(3, Math.ceil((car.clientWidth * 2) / setW) + 1);
-  for (let i = 1; i < need; i++){
-    const c = set.cloneNode(true);
-    c.querySelectorAll("img").forEach(im => im.setAttribute("loading","lazy"));
-    track.appendChild(c);
+function openCmd(){ cmdk.hidden = false; cmdkInput.value = ""; renderCmd(); setTimeout(() => cmdkInput.focus(), 20); }
+function closeCmd(){ cmdk.hidden = true; }
+function goCmd(i){ const it = cmdItems[i]; if (it) window.open(it.u, "_blank", "noopener"); closeCmd(); }
+$("#searchBtn").addEventListener("click", openCmd);
+cmdk.addEventListener("click", e => { if (e.target === cmdk) closeCmd(); });
+cmdkInput.addEventListener("input", renderCmd);
+cmdkList.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) goCmd(+li.dataset.i); });
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); cmdk.hidden ? openCmd() : closeCmd(); return; }
+  if (cmdk.hidden) return;
+  if (e.key === "Escape"){ closeCmd(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    if (!cmdItems.length) return;
+    cmdSel = (cmdSel + (e.key === "ArrowDown" ? 1 : -1) + cmdItems.length) % cmdItems.length;
+    $$("li[data-i]", cmdkList).forEach((li, i) => li.setAttribute("aria-selected", String(i === cmdSel)));
+    $$("li[data-i]", cmdkList)[cmdSel]?.scrollIntoView({ block: "nearest" });
   }
-  return setW;
-}
-
-let setW = buildSets();
-
-/* ---------- infinite auto-scroll + drag / touch / wheel ---------- */
-const SPEED = 26;                 // px per second auto-drift
-let x = 0, paused = false, resumeT = null, dragging = false;
-let lastPX = 0, lastPT = 0, vel = 0, momentum = 0, lastT = performance.now();
-
-function interact(){ paused = true; clearTimeout(resumeT); }
-function release(delayMs = 2000){
-  clearTimeout(resumeT);
-  resumeT = setTimeout(() => { paused = false; }, delayMs);
-}
-const wrap = () => { x = ((x % setW) + setW) % setW; };
-
-function frame(now){
-  const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
-  if (!paused && !REDUCED)               x += SPEED * dt;          // auto-drift
-  if (momentum){                                                          // fling decay
-    x -= momentum; momentum *= .94;
-    if (Math.abs(momentum) < .05) momentum = 0;
-  }
-  wrap();
-  track.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-/* pointer drag (mouse + pen + touch via Pointer Events) */
-car.addEventListener("pointerdown", e => {
-  dragging = true; interact();
-  car.classList.add("dragging");
-  car.setPointerCapture(e.pointerId);
-  lastPX = e.clientX; lastPT = performance.now(); vel = 0; momentum = 0;
-});
-car.addEventListener("pointermove", e => {
-  if (!dragging) return;
-  const now = performance.now(), dx = e.clientX - lastPX, dt = Math.max(now - lastPT, 1);
-  x -= dx;
-  vel = vel * .7 + (dx / dt) * .3;                 // smoothed px/ms
-  lastPX = e.clientX; lastPT = now;
-});
-function endDrag(){
-  if (!dragging) return;
-  dragging = false;
-  car.classList.remove("dragging");
-  momentum = vel * 14;                             // gentle fling
-  release();
-}
-car.addEventListener("pointerup", endDrag);
-car.addEventListener("pointercancel", endDrag);
-
-/* hover pauses, leaving resumes after 2 s (desktop) */
-car.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") interact(); });
-car.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !dragging) release(); });
-
-/* wheel / trackpad scrolling — both axes drive the strip */
-let wheelT = null;
-car.addEventListener("wheel", e => {
-  e.preventDefault();
-  interact();
-  x += (Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.15;
-  wrap();
-  clearTimeout(wheelT);
-  wheelT = setTimeout(() => release(), 500);       // wheel streams many events; 2 s starts after they stop
-}, { passive:false });
-/* note: the final idle gap extends the pause to ˜2.5 s worst-case; pure interactions resume after 2 s */
-
-/* keyboard nudges */
-car.addEventListener("keydown", e => {
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-  e.preventDefault(); interact();
-  x += e.key === "ArrowLeft" ? -140 : 140; wrap(); release();
+  if (e.key === "Enter"){ e.preventDefault(); goCmd(cmdSel); }
 });
 
-/* rebuild on resize, keep position ratio */
-let rzT = null;
-addEventListener("resize", () => {
-  clearTimeout(rzT);
-  rzT = setTimeout(() => { const old = setW; setW = buildSets(); x = (x / old) * setW || 0; }, 150);
-});
+/* ---------- reveal on scroll ---------- */
+(function(){
+  const els = $$(".reveal");
+  if (REDUCED || !("IntersectionObserver" in window)){ els.forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: .12, rootMargin: "0px 0px -40px" });
+  els.forEach(el => io.observe(el));
+})();
 
-/* be polite in background tabs */
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) interact(); else release();
+/* ---------- nav section highlight ---------- */
+(function(){
+  const links = $$(".nav-links a");
+  const map = { shop: links[0], links: links[1], trending: links[2] };
+  const targets = Object.keys(map).map(id => document.getElementById(id)).filter(Boolean);
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting){
+        links.forEach(l => l.removeAttribute("aria-current"));
+        map[en.target.id]?.setAttribute("aria-current", "true");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  targets.forEach(t => io.observe(t));
+})();
+
+/* ---------- image fallback (keeps the layout intact if a CDN image fails) ---------- */
+$$("img").forEach(img => {
+  img.addEventListener("error", () => {
+    const card = img.closest(".card");
+    const box = img.closest(".card-media, .qv-media, .avatar-clip");
+    if (card && box) box.dataset.name = card.dataset.name;
+    if (box) box.classList.add("img-fail");
+    img.style.visibility = "hidden";
+  }, { once: true });
 });
 </script>
 </body>
